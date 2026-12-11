@@ -31,6 +31,25 @@
                 string status = t.IstStudent ? "Student" : "regulär";
                 Console.WriteLine($"- {t.VollerName} ({status})");
             }
+
+
+            var anmeldungen = new List<Anmeldung>();
+
+            foreach (var t in teilnehmerliste)
+            {
+                anmeldungen.Add(new Anmeldung { Id = anmeldungen.Count + 1, Kurs = kurs, Teilnehmer = t });
+            }
+
+            int anzahlStudierende = anmeldungen.Count(a => a.Teilnehmer.IstStudent);
+            int freiePlaetze = kurs.MaxTeilnehmer - anmeldungen.Count;
+
+            var namenStudierende = anmeldungen
+                .Where(a => a.Teilnehmer.IstStudent)
+                .Select(a => a.Teilnehmer.VollerName);
+
+            Console.WriteLine($"Anmeldungen für {kurs.Titel}: {anmeldungen.Count}");
+            Console.WriteLine($"Davon Studierende: {anzahlStudierende} ({string.Join(", ", namenStudierende)})");
+            Console.WriteLine($"Freie Plätze: {freiePlaetze}");
         }
     }
 }
