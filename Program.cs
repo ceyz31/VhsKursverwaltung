@@ -15,6 +15,22 @@
             };
 
             Console.WriteLine($"{kurs.Titel} am {kurs.Datum:dd.MM.yyyy} für {kurs.Preis} Euro");
+
+
+            var teilnehmerliste = new List<Teilnehmer>
+            {
+                new Teilnehmer{ Id = 1, Vorname = "Anna", Nachname = "Schmidt", Email = "anna@example.de", IstStudent = true },
+                new Teilnehmer{ Id = 2, Vorname = "Mehmet", Nachname = "Yilmaz", Email = "mehmet@example.de" },
+                new Teilnehmer{ Id = 3, Vorname = "Lisa", Nachname = "Weber", Email = "lisa@example.de", IstStudent = true }
+            };
+
+            Console.WriteLine($"Anzahl Teilnehmer: {teilnehmerliste.Count}");
+
+            foreach (var t in teilnehmerliste)
+            {
+                string status = t.IstStudent ? "Student" : "regulär";
+                Console.WriteLine($"- {t.VollerName} ({status})");
+            }
         }
     }
 }
