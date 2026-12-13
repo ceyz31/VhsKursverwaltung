@@ -87,5 +87,16 @@ namespace VhsKursverwaltung
             return kurse;
 
         }
+        public void KursLoeschen(int id)
+        {
+            using var verbindung = new SqliteConnection(Verbindungstext);
+            verbindung.Open();
+
+            var befehl = verbindung.CreateCommand();
+            befehl.CommandText = "DELETE FROM Kurse WHERE Id = $id;";
+            befehl.Parameters.AddWithValue("$id", id);
+
+            befehl.ExecuteNonQuery();
+        }
     }
 }

@@ -21,6 +21,12 @@
             kurs.Id = datenbank.KursSpeichern(kurs);
             Console.WriteLine($"Kurs in Datenbank gespeichert mit Id {kurs.Id}");
 
+            foreach (var alterKurs in datenbank.AlleKurseLaden().Where(k => k.Id != kurs.Id))
+            {
+                datenbank.KursLoeschen(alterKurs.Id);
+                Console.WriteLine($"Doppelten Kurs mit Id {alterKurs.Id} gelöscht");
+            }
+
             var alleKurse = datenbank.AlleKurseLaden();
             Console.WriteLine($"Kurse in der Datenbank: {alleKurse.Count}");
 
