@@ -40,5 +40,25 @@ namespace VhsKursverwaltung
 
             befehl.ExecuteNonQuery();
         }
+
+        public int KursSpeichern(Kurs kurs)
+        {
+            using var verbindung = new SqliteConnection(Verbindungstext);
+            verbindung.Open();
+
+            var befehl = verbindung.CreateCommand();
+            befehl.CommandText = @"
+                INSERT INTO Kurse (Titel, Datum, Preis, MaxTeilnehmer)
+                VALUES ($titel, $datum, $preis, $max);
+                SELECT last_insert_rowid();";
+
+            befehl.Parameters.AddWithValue("$titel", kurs.Titel);
+            befehl.Parameters.AddWithValue("$datum", kurs.Datum.ToString("yyyy-MM-dd"));
+            befehl.Parameters.AddWithValue("$preis", kurs.Preis);
+            befehl.Parameters.AddWithValue("$max", kurs.MaxTeilnehmer);
+
+            return Convert.ToInt32(befehl.ExecuteScalar());
+
+        }
     }
 }
