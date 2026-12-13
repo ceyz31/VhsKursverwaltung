@@ -60,5 +60,32 @@ namespace VhsKursverwaltung
             return Convert.ToInt32(befehl.ExecuteScalar());
 
         }
+
+        public List<Kurs> AlleKurseLaden()
+        {
+            var kurse = new List<Kurs>();
+
+            using var verbindung = new SqliteConnection(Verbindungstext);
+            verbindung.Open();
+
+            var befehl = verbindung.CreateCommand();
+            befehl.CommandText = "SELECT Id, Titel, Datum, Preis, MaxTeilnehmer FROM Kurse ORDER BY Id";
+
+            using var leser = befehl.ExecuteReader();
+            while (leser.Read())
+            {
+                kurse.Add(new Kurs
+                {
+                    Id = leser.GetInt32(0),
+                    Titel = leser.GetString(1),
+                    Datum = DateTime.Parse(leser.GetString(2)),
+                    Preis = leser.GetDecimal(3),
+                    MaxTeilnehmer = leser.GetInt32(4)
+                });
+            }
+
+            return kurse;
+
+        }
     }
 }

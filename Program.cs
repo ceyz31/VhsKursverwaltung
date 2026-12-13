@@ -21,6 +21,14 @@
             kurs.Id = datenbank.KursSpeichern(kurs);
             Console.WriteLine($"Kurs in Datenbank gespeichert mit Id {kurs.Id}");
 
+            var alleKurse = datenbank.AlleKurseLaden();
+            Console.WriteLine($"Kurse in der Datenbank: {alleKurse.Count}");
+
+            foreach (var k in alleKurse)
+            {
+                Console.WriteLine($" [{k.Id}] {k.Titel} am {k.Datum:dd.MM.yyyy} für {k.Preis:0.00} Euro");
+            }
+
             Console.WriteLine($"{kurs.Titel} am {kurs.Datum:dd.MM.yyyy} für {kurs.Preis} Euro");
 
 
