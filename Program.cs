@@ -4,6 +4,10 @@
     {
         static void Main(string[] args)
         {
+            var datenbank = new Datenbank();
+            datenbank.TabellenAnlegen();
+            Console.WriteLine("Datenbank bereit.");
+
             Console.WriteLine("VHS-Kursverwaltung light");
             var kurs = new Kurs
             {
