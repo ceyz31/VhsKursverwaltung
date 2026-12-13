@@ -27,6 +27,11 @@
                 Console.WriteLine($"Doppelten Kurs mit Id {alterKurs.Id} gelöscht");
             }
 
+            kurs.Preis = 79.00m;
+            kurs.MaxTeilnehmer = 15;
+            datenbank.KursAktualisieren(kurs);
+            Console.WriteLine($"Kurs {kurs.Id} geändert: neuer Preis {kurs.Preis:0.00} Euro, {kurs.MaxTeilnehmer} Plätze");
+
             var alleKurse = datenbank.AlleKurseLaden();
             Console.WriteLine($"Kurse in der Datenbank: {alleKurse.Count}");
 

@@ -98,5 +98,25 @@ namespace VhsKursverwaltung
 
             befehl.ExecuteNonQuery();
         }
+
+        public void KursAktualisieren(Kurs kurs)
+        {
+            using var verbindung = new SqliteConnection(Verbindungstext);
+            verbindung.Open();
+
+            var befehl = verbindung.CreateCommand();
+            befehl.CommandText = @"
+                UPDATE Kurse
+                SET Titel = $titel, Datum = $datum, Preis = $preis, MaxTeilnehmer = $max
+                WHERE Id = $id;";
+
+            befehl.Parameters.AddWithValue("$titel", kurs.Titel);
+            befehl.Parameters.AddWithValue("$datum", kurs.Datum.ToString("yyyy-MM-dd"));
+            befehl.Parameters.AddWithValue("$preis", kurs.Preis);
+            befehl.Parameters.AddWithValue("$max", kurs.MaxTeilnehmer);
+            befehl.Parameters.AddWithValue("$id", kurs.Id);
+
+            befehl.ExecuteNonQuery();
+        }
     }
 }
