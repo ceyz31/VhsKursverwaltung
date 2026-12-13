@@ -18,6 +18,9 @@
                 MaxTeilnehmer = 12
             };
 
+            kurs.Id = datenbank.KursSpeichern(kurs);
+            Console.WriteLine($"Kurs in Datenbank gespeichert mit Id {kurs.Id}");
+
             Console.WriteLine($"{kurs.Titel} am {kurs.Datum:dd.MM.yyyy} für {kurs.Preis} Euro");
 
 
